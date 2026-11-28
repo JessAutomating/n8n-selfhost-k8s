@@ -1,6 +1,6 @@
 name: validate
 
-# Validate the stack on every push and pull request:
+# Validate the stack on every push and pull request, or on demand from the Actions tab:
 #   1. lint docker-compose.yml with `docker compose config`
 #   2. yamllint the Kubernetes manifests
 #   3. kubeconform the Kubernetes manifests against the k8s schemas
@@ -9,6 +9,7 @@ name: validate
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
